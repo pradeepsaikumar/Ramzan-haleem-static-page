@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Deccan | Ramzan Specials</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Royal Deccan</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <div class="cart-icon" onclick="openCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+        <button class="sign-btn" onclick="openLogin()">Sign In</button>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </div>
+</nav>
+
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>
+            Ramzan Special <br>
+            <span>Royal Haleem & Dum Biryani</span>
+        </h1>
+        <p>
+            Experience authentic Hyderabadi Ramzan flavors,
+            slow cooked for 8 hours with royal Nizam tradition.
+        </p>
+        <div class="hero-buttons">
+            <button onclick="scrollToMenu()">Explore Menu</button>
+            <button class="outline-btn" onclick="scrollToMenu()">Order Now</button>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about-section">
+    <h2>Our Ramzan Heritage</h2>
+
+    <div class="about-container">
+
+        <div class="about-text">
+            <h3>Tradition Since 1998</h3>
+            <p>
+                Royal Deccan has been serving authentic Hyderabadi cuisine
+                for over two decades. Our Ramzan special Haleem is prepared
+                using traditional slow-cooking techniques in large copper
+                handis for 8 continuous hours. We blend premium wheat,
+                tender meat, and a secret mix of spices passed down
+                through generations.
+            </p>
+
+            <p>
+                From rich Dum Biryani to luxurious Dry Fruit Haleem,
+                every dish reflects the royal culinary heritage of the
+                Nizams. During Ramzan, our kitchen becomes a celebration
+                of culture, flavor, and devotion.
+            </p>
+
+            <button onclick="scrollToMenu()">Explore Our Specials</button>
+        </div>
+
+        <div class="about-image">
+            <img src="images/chick haleem.jpg" alt="Haleem Image">
+        </div>
+
+    </div>
+</section>
+
+
+<section id="menu" class="menu-section">
+    <h2>Ramzan Specials</h2>
+
+    <div class="menu-grid">
+        <div class="card">
+            <img src="images/chick haleem.jpg">
+            <h3>Chicken Haleem</h3>
+            <p>₹199</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/mutton haleem.jpg">
+            <h3>Mutton Haleem</h3>
+            <p>₹249</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/zafrani.jpg">
+            <h3>Zafrani Haleem</h3>
+            <p>₹279</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/dryfruit.jpg">
+            <h3>Dry Fruit Haleem</h3>
+            <p>₹299</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/chick biryani.jpg">
+            <h3>Chicken Dum Biryani</h3>
+            <p>₹329</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/mutton biryani.jpg">
+            <h3>Mutton Dum Biryani</h3>
+            <p>₹379</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="images/iftarcombo.jpg">
+            <h3>Special Iftar Combo</h3>
+            <p>₹499</p>
+            <div class="qty-box">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span>0</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name">
+        <small class="error" id="nameError"></small>
+
+        <input type="email" id="email" placeholder="Your Email">
+        <small class="error" id="emailError"></small>
+
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <small class="error" id="messageError"></small>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <span onclick="closeCart()">×</span>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <h4>Total: ₹<span id="total">0</span></h4>
+
+    <button onclick="openPayment()">Proceed to Payment</button>
+    <button onclick="clearCart()">Clear Cart</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="payment-modal" id="paymentModal">
+    <div class="payment-box">
+        <h3>Select Payment Method</h3>
+
+        <label><input type="radio" name="payment" value="UPI"> UPI</label>
+        <label><input type="radio" name="payment" value="PhonePe"> PhonePe</label>
+        <label><input type="radio" name="payment" value="Paytm"> Paytm</label>
+        <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+
+        <button onclick="confirmPayment()">Confirm Payment</button>
+        <span onclick="closePayment()">Cancel</span>
+    </div>
+</div>
+
+<div class="login-modal" id="loginModal">
+    <div class="login-box">
+        <span onclick="closeLogin()">×</span>
+        <h3>Sign In</h3>
+
+        <input type="text" id="loginUser" placeholder="Username">
+        <small id="userError" class="error"></small>
+
+        <input type="password" id="loginPass" placeholder="Password">
+        <small id="passError" class="error"></small>
+
+        <button onclick="validateLogin()">Login</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h3>Royal Deccan</h3>
+            <p>Authentic Ramzan Haleem & Biryani Experience</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>Hyderabad, India</p>
+            <p>+91 98765 43210</p>
+            <p>Open 4PM – 2AM</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Royal Deccan. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
